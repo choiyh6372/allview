@@ -12,6 +12,10 @@ import {
 } from "@/lib/molitApi";
 import { getTradeCache, saveTradeCache } from "@/lib/tradeCache";
 
+// 크론은 매번 새로 실행 (응답·국토부 호출 모두 캐시하지 않음)
+export const dynamic = "force-dynamic";
+export const maxDuration = 300;
+
 const EXCLUDE_UMD = new Set(["대항동", "동선동", "성북동", "송정동", "천성동", "눌차동"]);
 const LAWD_CD = "26440";
 const INITIAL_MONTHS = 60;
@@ -51,13 +55,13 @@ export async function GET(req: NextRequest) {
   try {
     const [aptRaw, silvRaw, offiRaw, rhRaw, aptRentRaw, offiRentRaw, rhRentRaw] =
       await Promise.all([
-        fetchAptTradeData(LAWD_CD, months),
-        fetchSilvTradeData(LAWD_CD, months),
-        fetchOffiTradeData(LAWD_CD, months),
-        fetchRHTradeData(LAWD_CD, months),
-        fetchAptRentData(LAWD_CD, months),
-        fetchOffiRentData(LAWD_CD, months),
-        fetchRHRentData(LAWD_CD, months),
+        fetchAptTradeData(LAWD_CD, months, { fresh: true }),
+        fetchSilvTradeData(LAWD_CD, months, { fresh: true }),
+        fetchOffiTradeData(LAWD_CD, months, { fresh: true }),
+        fetchRHTradeData(LAWD_CD, months, { fresh: true }),
+        fetchAptRentData(LAWD_CD, months, { fresh: true }),
+        fetchOffiRentData(LAWD_CD, months, { fresh: true }),
+        fetchRHRentData(LAWD_CD, months, { fresh: true }),
       ]);
 
     // API가 아무것도 반환 안 하면 기존 캐시 유지하고 종료

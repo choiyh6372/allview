@@ -58,10 +58,16 @@ function parseXmlItems(xml: string): Record<string, string>[] {
   return items;
 }
 
+/** fresh: Next.js 데이터 캐시를 거치지 않고 국토부 API를 새로 호출 (매일 갱신 크론용) */
+export interface FetchOptions {
+  fresh?: boolean;
+}
+
 async function fetchMonths<T>(
   baseUrl: string,
   lawdCd: string,
-  months: number
+  months: number,
+  opts: FetchOptions = {}
 ): Promise<T[]> {
   const now = new Date();
   const dealYmds: string[] = [];
@@ -79,7 +85,7 @@ async function fetchMonths<T>(
       url.searchParams.set("pageNo", "1");
       url.searchParams.set("numOfRows", "1000");
       try {
-        const res = await fetch(url.toString(), { next: { revalidate: CACHE_TTL } });
+        const res = await fetch(url.toString(), opts.fresh ? { cache: "no-store" } : { next: { revalidate: CACHE_TTL } });
         if (!res.ok) return [] as T[];
         const xml = await res.text();
         if (
@@ -95,58 +101,65 @@ async function fetchMonths<T>(
   return results.flat();
 }
 
-export function fetchAptTradeData(lawdCd = "26440", months = 60): Promise<RawItem[]> {
+export function fetchAptTradeData(lawdCd = "26440", months = 60, opts?: FetchOptions): Promise<RawItem[]> {
   return fetchMonths<RawItem>(
     "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade",
     lawdCd,
-    months
+    months,
+    opts
   );
 }
 
-export function fetchSilvTradeData(lawdCd = "26440", months = 60): Promise<RawItem[]> {
+export function fetchSilvTradeData(lawdCd = "26440", months = 60, opts?: FetchOptions): Promise<RawItem[]> {
   return fetchMonths<RawItem>(
     "https://apis.data.go.kr/1613000/RTMSDataSvcSilvTrade/getRTMSDataSvcSilvTrade",
     lawdCd,
-    months
+    months,
+    opts
   );
 }
 
-export function fetchOffiTradeData(lawdCd = "26440", months = 60): Promise<RawItem[]> {
+export function fetchOffiTradeData(lawdCd = "26440", months = 60, opts?: FetchOptions): Promise<RawItem[]> {
   return fetchMonths<RawItem>(
     "https://apis.data.go.kr/1613000/RTMSDataSvcOffiTrade/getRTMSDataSvcOffiTrade",
     lawdCd,
-    months
+    months,
+    opts
   );
 }
 
-export function fetchOffiRentData(lawdCd = "26440", months = 60): Promise<RentRawItem[]> {
+export function fetchOffiRentData(lawdCd = "26440", months = 60, opts?: FetchOptions): Promise<RentRawItem[]> {
   return fetchMonths<RentRawItem>(
     "https://apis.data.go.kr/1613000/RTMSDataSvcOffiRent/getRTMSDataSvcOffiRent",
     lawdCd,
-    months
+    months,
+    opts
   );
 }
 
-export function fetchRHTradeData(lawdCd = "26440", months = 60): Promise<RawItem[]> {
+export function fetchRHTradeData(lawdCd = "26440", months = 60, opts?: FetchOptions): Promise<RawItem[]> {
   return fetchMonths<RawItem>(
     "https://apis.data.go.kr/1613000/RTMSDataSvcRHTrade/getRTMSDataSvcRHTrade",
     lawdCd,
-    months
+    months,
+    opts
   );
 }
 
-export function fetchRHRentData(lawdCd = "26440", months = 60): Promise<RentRawItem[]> {
+export function fetchRHRentData(lawdCd = "26440", months = 60, opts?: FetchOptions): Promise<RentRawItem[]> {
   return fetchMonths<RentRawItem>(
     "https://apis.data.go.kr/1613000/RTMSDataSvcRHRent/getRTMSDataSvcRHRent",
     lawdCd,
-    months
+    months,
+    opts
   );
 }
 
-export function fetchAptRentData(lawdCd = "26440", months = 60): Promise<RentRawItem[]> {
+export function fetchAptRentData(lawdCd = "26440", months = 60, opts?: FetchOptions): Promise<RentRawItem[]> {
   return fetchMonths<RentRawItem>(
     "https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent",
     lawdCd,
-    months
+    months,
+    opts
   );
 }

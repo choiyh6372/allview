@@ -16,7 +16,16 @@ const JOBS: Record<string, string> = {
 };
 
 export default {
-  fetch: handler.fetch,
+  // allview.kr(맨 도메인)·http 요청은 https://www.allview.kr로 영구 이동, 나머지는 Next.js가 처리
+  async fetch(request: Request, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }) {
+    const url = new URL(request.url);
+    if (url.hostname === "allview.kr" || (url.protocol === "http:" && url.hostname === "www.allview.kr")) {
+      url.hostname = "www.allview.kr";
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 308);
+    }
+    return handler.fetch(request, env, ctx);
+  },
 
   async scheduled(event: { cron: string }, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }) {
     const path = JOBS[event.cron];

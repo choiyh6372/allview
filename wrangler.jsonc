@@ -9,11 +9,11 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "html_handling": "none" },
   "observability": { "enabled": true },
   "upload_source_maps": true,
-  // 도메인(allview.kr)을 Cloudflare로 옮긴 뒤 연결: www.allview.kr이 기본, allview.kr은 www로 리디렉션
-  // "routes": [
-  //   { "pattern": "www.allview.kr", "custom_domain": true },
-  //   { "pattern": "allview.kr", "custom_domain": true }
-  // ],
+  // 사이트 주소: www.allview.kr이 기본, allview.kr은 worker.ts에서 www로 308 리디렉션
+  "routes": [
+    { "pattern": "www.allview.kr", "custom_domain": true },
+    { "pattern": "allview.kr", "custom_domain": true }
+  ],
   // OpenNext 캐시 태그(revalidatePath) 기록용 D1
   "d1_databases": [
     { "binding": "NEXT_TAG_CACHE_D1", "database_name": "allview", "database_id": "b949b8c1-7497-4c2f-b4f3-b918d1ab4ec7" }

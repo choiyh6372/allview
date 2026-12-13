@@ -1,12 +1,10 @@
-import fs from "fs";
-import path from "path";
+import { APT_MAPPING_TEXT } from "@/lib/aptMappingText";
 
 export type AreaTypeMap = Record<string, Record<string, string>>;
 export type SupplyAreaMap = Record<string, Record<string, number>>;
 
 export function parseAptMapping(): { areaTypeMap: AreaTypeMap; supplyAreaMap: SupplyAreaMap } {
-  const filePath = path.join(process.cwd(), "apt_mapping.txt");
-  const content = fs.readFileSync(filePath, "utf-8");
+  const content = APT_MAPPING_TEXT;
   const areaTypeMap: AreaTypeMap = {};
   const supplyAreaMap: SupplyAreaMap = {};
   let currentApt = "";

@@ -1,9 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
-import sharp from "sharp";
 import { r2, BUCKET, R2_PUBLIC_URL } from "@/lib/r2Client";
 
-export const runtime = "nodejs";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
@@ -22,11 +20,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "파일 크기가 너무 큽니다 (최대 10MB)" }, { status: 413 });
 
     const input = Buffer.from(await file.arrayBuffer());
-    const output = await sharp(input)
-      .rotate()
-      .resize(1200, 300, { fit: "cover", position: "center" })
-      .jpeg({ quality: 85, progressive: true })
-      .toBuffer();
+    // 브라우저에서 이미 줄이고 JPEG로 바꿔 보낸다 (lib/clientImage.ts)
+    const output = input;
 
     const key = `promotion/${storeId}/banner-${position}-${slot}.jpg`;
     await r2.send(

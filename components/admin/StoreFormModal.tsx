@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { X, Upload, Trash2, Loader2, MapPin, GripVertical, Plus, ToggleLeft, ToggleRight } from "lucide-react";
 import { STORE_CATEGORIES, STORE_REGIONS, type PromotionStore, type BannerSlotConfig } from "@/lib/promotionStore";
 import CropModal from "@/components/admin/CropModal";
+import { resizeImage } from "@/lib/clientImage";
 
 interface Props {
   initial?: PromotionStore | null;
@@ -57,7 +58,7 @@ function BannerSlotRow({ config, storeId, onUpdate, onRemove }: BannerSlotRowPro
     setError("");
     try {
       const fd = new FormData();
-      fd.append("file", file);
+      fd.append("file", await resizeImage(file, { mode: "cover", width: 1200, height: 300 }), "banner.jpg");
       fd.append("storeId", storeId);
       fd.append("position", config.position);
       fd.append("slot", String(config.slot));
@@ -163,7 +164,7 @@ function ImageSlot({ index, url, storeId, onUploaded, onRemove }: SlotProps) {
     setError("");
     try {
       const form = new FormData();
-      form.append("file", blob, `photo-${Date.now()}.jpg`);
+      form.append("file", await resizeImage(blob, { mode: "cover", width: 1200, height: 900 }), `photo-${Date.now()}.jpg`);
       form.append("storeId", storeId);
       form.append("index", index.toString());
       const res = await fetch("/api/admin/upload", { method: "POST", body: form });

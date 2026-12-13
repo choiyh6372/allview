@@ -33,3 +33,8 @@ LSMD_CONT_UD602_부산/
 floorplans/
 
 .vercel
+
+# Cloudflare (OpenNext)
+.open-next
+.wrangler
+.dev.vars

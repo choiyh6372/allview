@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { sanitizeDescriptionHtml } from "@/lib/sanitizeDescriptionHtml";
 import { slugify, formatPostDate, type BlogPost } from "@/lib/blogUtils";
 import { Loader2, Save, Check, Image as ImageIcon, Eye, Code, Plus, Trash2, ExternalLink } from "lucide-react";
+import { resizeImage } from "@/lib/clientImage";
 
 type Draft = Omit<BlogPost, "createdAt" | "updatedAt">;
 
@@ -94,7 +95,7 @@ export default function BlogEditor() {
 
   async function uploadImage(file: File): Promise<string> {
     const form = new FormData();
-    form.append("file", file);
+    form.append("file", await resizeImage(file, { mode: "width", maxWidth: 1400 }), "image.jpg");
     form.append("folder", "blog");
     form.append("complexId", "posts");
     const res = await fetch("/api/admin/complex-description-images", { method: "POST", body: form });

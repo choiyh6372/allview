@@ -17,7 +17,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 export const revalidate = 3600;
 
-type Props = { params: { regionId: string; slug: string } };
+type Props = { params: Promise<{ regionId: string; slug: string }> };
 
 function findComplex(regionId: string, slug: string) {
   return complexData.find((c) => c.regionId === regionId && c.slug === slug);
@@ -27,7 +27,8 @@ function stripHtml(html: string): string {
   return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const complex = findComplex(params.regionId, params.slug);
   if (!complex) return {};
 
@@ -50,7 +51,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function VRComplexPage({ params }: Props) {
+export default async function VRComplexPage(props: Props) {
+  const params = await props.params;
   const { regionId, slug } = params;
   const complex = findComplex(regionId, slug);
   if (!complex) notFound();

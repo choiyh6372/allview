@@ -9,12 +9,13 @@ export const revalidate = 600;
 
 const PER_PAGE = 15;
 
-type Props = { searchParams: { page?: string } };
+type Props = { searchParams: Promise<{ page?: string }> };
 
-const pageOf = (searchParams: Props["searchParams"]) => Math.max(1, parseInt(searchParams.page ?? "1", 10) || 1);
+const pageOf = (searchParams: { page?: string }) => Math.max(1, parseInt(searchParams.page ?? "1", 10) || 1);
 const pageHref = (n: number) => (n === 1 ? "/blog" : `/blog?page=${n}`);
 
-export function generateMetadata({ searchParams }: Props): Metadata {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const searchParams = await props.searchParams;
   const page = pageOf(searchParams);
   return {
     title: `부동산 블로그${page > 1 ? ` (${page}페이지)` : ""} | AllView360(올뷰360) - 부동산 정보와 강서구 이야기`,
@@ -24,7 +25,8 @@ export function generateMetadata({ searchParams }: Props): Metadata {
   };
 }
 
-export default async function BlogListPage({ searchParams }: Props) {
+export default async function BlogListPage(props: Props) {
+  const searchParams = await props.searchParams;
   const posts = await getPublishedPosts();
   const totalPages = Math.max(1, Math.ceil(posts.length / PER_PAGE));
   const page = pageOf(searchParams);

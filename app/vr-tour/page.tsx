@@ -4,9 +4,10 @@ import VRComplexGrid from "@/components/vr/VRComplexGrid";
 
 const regions = ["명지오션시티", "명지국제신도시", "에코델타시티"];
 
-type Props = { searchParams: { region?: string } };
+type Props = { searchParams: Promise<{ region?: string }> };
 
-export default function VRTourPage({ searchParams }: Props) {
+export default async function VRTourPage(props: Props) {
+  const searchParams = await props.searchParams;
   const region = regions.includes(searchParams.region ?? "") ? searchParams.region! : regions[0];
   const filtered = complexData
     .filter((c) => c.regionName === region)

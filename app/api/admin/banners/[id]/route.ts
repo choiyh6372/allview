@@ -2,9 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAllBanners, saveAllBanners, type AdBannerItem } from "@/lib/bannerStore";
 import { deleteKey, urlToKey } from "@/lib/r2Client";
 
-type Ctx = { params: { id: string } };
+type Ctx = { params: Promise<{ id: string }> };
 
-export async function PUT(req: NextRequest, { params }: Ctx) {
+export async function PUT(req: NextRequest, props: Ctx) {
+  const params = await props.params;
   try {
     const data = (await req.json()) as AdBannerItem;
     const banners = await getAllBanners();
@@ -20,7 +21,8 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
   }
 }
 
-export async function DELETE(_req: NextRequest, { params }: Ctx) {
+export async function DELETE(_req: NextRequest, props: Ctx) {
+  const params = await props.params;
   try {
     const banners = await getAllBanners();
     const banner = banners.find((b) => b.id === params.id);

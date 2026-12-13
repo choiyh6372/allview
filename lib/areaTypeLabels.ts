@@ -1,5 +1,4 @@
-import fs from "fs";
-import path from "path";
+import { APT_MAPPING_TEXT } from "@/lib/aptMappingText";
 
 // apt_mapping.txt에서 단지별 "전용면적 → 평형 타입 이름(34A, 39B …)"을 읽는다 (서버 전용)
 // 한 면적에 타입이 여러 개면 모두 돌려준다 (예: 84.97 → ["34B", "34C"])
@@ -9,7 +8,7 @@ let cache: Record<string, AreaTypeLabels> | null = null;
 
 function load(): Record<string, AreaTypeLabels> {
   if (cache) return cache;
-  const content = fs.readFileSync(path.join(process.cwd(), "apt_mapping.txt"), "utf-8");
+  const content = APT_MAPPING_TEXT;
   const result: Record<string, AreaTypeLabels> = {};
   let current = "";
   for (const raw of content.split("\n")) {

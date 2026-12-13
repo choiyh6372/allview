@@ -23,9 +23,10 @@ export function generateStaticParams() {
   return Object.keys(REGIONS).map((regionId) => ({ regionId }));
 }
 
-type Props = { params: { regionId: string } };
+type Props = { params: Promise<{ regionId: string }> };
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const name = REGIONS[params.regionId];
   if (!name) return {};
   return {
@@ -48,7 +49,8 @@ const iga = (name: string) => {
   return `${name}이(가)`;
 };
 
-export default async function RegionComparePage({ params }: Props) {
+export default async function RegionComparePage(props: Props) {
+  const params = await props.params;
   const regionName = REGIONS[params.regionId];
   if (!regionName) notFound();
 

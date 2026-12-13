@@ -27,7 +27,7 @@ export function generateStaticParams() {
     .map((c) => ({ regionId: c.regionId, slug: c.slug }));
 }
 
-type Props = { params: { regionId: string; slug: string } };
+type Props = { params: Promise<{ regionId: string; slug: string }> };
 
 function findComplex(regionId: string, slug: string) {
   const vr = complexData.find((c) => c.regionId === regionId && c.slug === slug);
@@ -54,7 +54,8 @@ const eunneun = (name: string) => {
 // 전용면적은 신고된 값 그대로 표시 (소수점 버리지 않음)
 const areaOf = (i: { excluUseAr?: string }) => (i.excluUseAr ?? "").trim();
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const found = findComplex(params.regionId, params.slug);
   if (!found) return {};
   const fullName = getComplexFullName(found.vr);
@@ -69,7 +70,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function ComplexTradePage({ params }: Props) {
+export default async function ComplexTradePage(props: Props) {
+  const params = await props.params;
   const found = findComplex(params.regionId, params.slug);
   if (!found) notFound();
   const { vr, apt } = found;

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { complexData } from "@/lib/vrData";
 import { sanitizeDescriptionHtml } from "@/lib/sanitizeDescriptionHtml";
 import { Loader2, Save, Check, Image as ImageIcon, Eye, Code } from "lucide-react";
+import { resizeImage } from "@/lib/clientImage";
 
 const regions = ["명지오션시티", "명지국제신도시", "에코델타시티"];
 
@@ -67,7 +68,7 @@ export default function ComplexDescriptionEditor() {
     setUploadError(null);
     try {
       const form = new FormData();
-      form.append("file", file);
+      form.append("file", await resizeImage(file, { mode: "width", maxWidth: 1400 }), "image.jpg");
       form.append("complexId", selectedId);
       const res = await fetch("/api/admin/complex-description-images", { method: "POST", body: form });
       const data = await res.json();

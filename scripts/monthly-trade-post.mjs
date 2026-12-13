@@ -50,7 +50,7 @@ const post = {
   slug: `명지-아파트-실거래가-${Y}년-${M}월`,
   title: `명지 아파트 실거래가 ${Y}년 ${M}월｜단지별 거래량·면적별 최고가·최저가 정리`,
   description: `${Y}년 ${M}월 한 달 명지국제신도시·명지오션시티 아파트 매매 실거래 ${total}건을 단지별 거래량과 전용면적별 최고가·최저가로 정리했습니다. ${PM}월보다 ${chg >= 0 ? `${chg}% 늘었습니다` : `${-chg}% 줄었습니다`}. 국토교통부 실거래가 기준.`,
-  content: `<p><strong>${Y}년 ${M}월 한 달 동안 명지국제신도시와 명지오션시티 아파트는 모두 ${total}건 매매 거래</strong>되었습니다. ${PM}월(${prevTotal}건)보다 <strong>${Math.abs(chg)}% ${chg >= 0 ? "늘었고" : "줄었고"}</strong>, 가장 많이 거래된 단지는 ${topN.map((c) => `<strong>${c.name}(${c.deals.length}건)</strong>`).slice(0, 4).join(", ")}입니다. 전용 84㎡대 최고가는 <strong>${top84.c.name} 전용 ${top84.ar}㎡ ${price(top84.amt)} 원(${top84.fl}층)</strong>이었습니다. 국토교통부 실거래가 자료로 단지별 거래량과 같은 전용면적끼리의 최고가·최저가를 정리했습니다.</p>
+  content: `<p><strong>${Y}년 ${M}월 한 달 동안 명지국제신도시와 명지오션시티 아파트는 모두 ${total}건 매매 거래</strong>되었습니다. ${PM}월(${prevTotal}건)보다 <strong>${Math.abs(chg)}% ${chg >= 0 ? "늘었고" : "줄었고"}</strong>${chg < 0 ? `(${M}월 거래는 아직 신고 기간이라 더 늘 수 있습니다)` : ""}, 가장 많이 거래된 단지는 ${topN.map((c) => `<strong>${c.name}(${c.deals.length}건)</strong>`).slice(0, 4).join(", ")}입니다. 전용 84㎡대 최고가는 <strong>${top84.c.name} 전용 ${top84.ar}㎡ ${price(top84.amt)} 원(${top84.fl}층)</strong>이었습니다. 국토교통부 실거래가 자료로 단지별 거래량과 같은 전용면적끼리의 최고가·최저가를 정리했습니다.</p>
 
 <h2>${M}월 명지 아파트 거래량 한눈에 보기</h2>
 

@@ -44,7 +44,8 @@ export async function PUT(req: NextRequest) {
       content: sanitizeDescriptionHtml(post.content ?? ""),
       thumbnail: post.thumbnail?.trim() || undefined,
       published: Boolean(post.published),
-      createdAt: existing?.createdAt ?? now,
+      // 발행일: 비공개 초안을 처음 공개하는 순간의 날짜로 바꾼다 (이미 공개된 글은 그대로)
+      createdAt: existing && !(post.published && !existing.published) ? existing.createdAt : now,
       updatedAt: now,
     };
 

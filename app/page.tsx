@@ -7,6 +7,7 @@ import PriceGuideSection from "@/components/home/PriceGuideSection";
 import { SiteJsonLd } from "@/components/seo/JsonLd";
 import ServiceCards from "@/components/home/ServiceCards";
 import BlogSection from "@/components/home/BlogSection";
+import SubscriptionStrip from "@/components/home/SubscriptionStrip";
 
 export const revalidate = 600;
 
@@ -33,6 +34,7 @@ export default function HomePage() {
   return (
     <>
       <SiteJsonLd />
+      <SubscriptionStrip />
       <HeroSection />
       <StatsSection />
       <ServiceCards />
